@@ -1,0 +1,60 @@
+{
+  "name": "@cairntools/cli",
+  "version": "0.2.0-rc.1",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Cairn CLI \u2014 the `cairn` binary. Graph-driven testing for your app: init / validate / run / record / compile / scan / diff.",
+  "keywords": [
+    "cairn",
+    "testing",
+    "e2e",
+    "playwright",
+    "graph",
+    "cli"
+  ],
+  "homepage": "https://codeshock.dev/research/cairn",
+  "bin": {
+    "cairn": "dist/cairn.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CONTRIBUTING.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "test": "vitest run",
+    "build": "node scripts/build-bundle.mjs",
+    "prepack": "node scripts/build-bundle.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.26.3",
+    "@babel/traverse": "^7.26.4",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.3",
+    "open": "^10.1.0",
+    "playwright": "1.59.1",
+    "prompts": "^2.4.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cairntools/runner": "workspace:*",
+    "@cairntools/scanner": "workspace:*",
+    "@cairntools/schema": "workspace:*",
+    "@cairntools/transformer-playwright": "workspace:*",
+    "esbuild": "^0.21.5"
+  },
+  "packageManager": "pnpm@10.34.4",
+  "bugs": {
+    "email": "support@codeshock.dev"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@cairntools/transformer-playwright",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cairn transformer for Playwright \u2014 pure-function compiler that emits committable Playwright spec code from a Flow graph.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@cairntools/schema": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "packageManager": "pnpm@10.34.4"
+}

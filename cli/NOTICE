@@ -1,0 +1,7 @@
+Cairn
+Copyright 2026 Code Shock
+Original author Zac Smith. Includes local-first adaptations by Code Shock.
+
+Apache-2.0 covers the Code Shock-owned Cairn code in this distribution.
+Third-party software retains its original terms. The compiled package
+includes bundled dependency licenses in dist/THIRD-PARTY.txt.

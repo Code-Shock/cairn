@@ -1,0 +1,1 @@
+{"packages": ["cli", "runner", "scanner", "schema", "transformer-playwright", "web", "voice-to-graph"], "onlyBuiltDependencies": ["esbuild"], "overrides": {"vite": "^6.4.2"}}

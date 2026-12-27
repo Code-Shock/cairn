@@ -1,0 +1,43 @@
+# Branching flow: happy and error paths in a single Flow file.
+# Each branch is identified by a named-label guard. The harness emits one
+# Playwright test per distinct path through the graph.
+apiVersion: cairntools.com/v1alpha1
+kind: Flow
+metadata:
+  name: signup_with_errors
+spec:
+  entry: form
+  envs:
+    dev: { url: https://dev.example.com }
+  nodes:
+    form:
+      route: /signup
+      inputs:
+        email: { secret: TEST_EMAIL }
+        password: { secret: TEST_PASSWORD }
+      asserts:
+        - { role: heading, name: "Sign up" }
+      transitions:
+        - on: submit
+          to: welcome
+          guard: valid_new_user
+        - on: submit
+          to: email_taken_error
+          guard: email_already_registered
+        - on: submit
+          to: weak_password_error
+          guard: password_too_weak
+    welcome:
+      route: /welcome
+      asserts:
+        - { role: heading, name: "Welcome" }
+    email_taken_error:
+      route: /signup
+      subState: email_taken
+      asserts:
+        - { role: alert, text: "Email already registered" }
+    weak_password_error:
+      route: /signup
+      subState: weak_password
+      asserts:
+        - { role: alert, text: "Password too weak" }

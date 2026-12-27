@@ -1,0 +1,8 @@
+{
+  "name": "cairn-source",
+  "private": true,
+  "packageManager": "pnpm@10.34.4",
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  }
+}
