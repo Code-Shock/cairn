@@ -18,8 +18,7 @@ node scripts/check-notices.mjs
 pnpm pack
 ```
 
-Install the resulting tarball in an empty application as described in
-[the CLI guide](cli/README.md). See [the quickstart](docs/quickstart.md)
+In an empty app directory run `npm install -D /path/to/cairntools-cli-0.2.0.tgz` using the archive you built. Continue from the Chromium installation step in [the CLI guide](cli/README.md). See [the quickstart](docs/quickstart.md)
 for a complete flow and [the reference](docs/cli-reference.md) for options.
 The CLI and dashboard are built together. No external repository or hosted
 Cairn service is required. Internet access is required to provision dependencies

@@ -1,6 +1,6 @@
 {
   "name": "@cairntools/cli",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Cairn CLI \u2014 the `cairn` binary. Graph-driven testing for your app: init / validate / run / record / compile / scan / diff.",
@@ -12,6 +12,11 @@
     "graph",
     "cli"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Code-Shock/cairn.git",
+    "directory": "cli"
+  },
   "homepage": "https://codeshock.dev/research/cairn",
   "bin": {
     "cairn": "dist/cairn.js"

@@ -6,18 +6,17 @@ The local CLI runs the dashboard on your computer without a Cairn account. Your 
 
 Use a separate copy of your app. Back up the entire `.graphs/` directory, package manifest and lockfile, including untracked files. Keep the original workspace and hosted access until you verify the copy. Add `.graphs/.local/` to the copy's `.gitignore`. Keep private exports outside the repository.
 
-## 2. Install the reviewed candidate
+## 2. Install the local CLI from npm
 
-Use Node.js 22.13 or newer. Download the approved CLI archive and SHA256SUMS into a private directory. Compare the first command's output with the CLI entry in the approved checksums. Stop if they differ. Run these commands from your app copy, replacing the example path.
+Use Node.js 22.13 or newer. In your app copy, install Cairn 0.2.0 and Chromium while online.
 
 ```bash
-shasum -a 256 /path/to/cairn-cli-0.2.0-rc.1.tgz
-npm install --save-dev /path/to/cairn-cli-0.2.0-rc.1.tgz
+npm install -D @cairntools/cli@0.2.0
 npx playwright install chromium
 npx cairn --version
 ```
 
-Expect `0.2.0-rc.1`. Use the project-local command to avoid a global copy of 0.1.1. Provision Chromium while online. Keep the temporary archive dependency out of shared commits.
+Expect `0.2.0`. Use `npx cairn` to avoid a global copy of 0.1.1. Keep your lockfile to reproduce the installation. [Check the package on npm](https://www.npmjs.com/package/@cairntools/cli) or [inspect the source on GitHub](https://github.com/Code-Shock/cairn).
 
 ## 3. Choose your starting point
 

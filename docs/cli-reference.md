@@ -8,7 +8,7 @@ Auto-generated from `@cairntools/cli`. Every command + flag the binary accepts i
 
 Cairn CLI — graph-driven testing for your app.
 
-Version: `0.2.0-rc.1`
+Version: `0.2.0`
 
 ## `cairn init`
 

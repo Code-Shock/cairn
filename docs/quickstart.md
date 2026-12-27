@@ -1,28 +1,28 @@
 # Quickstart
 
-Mark the path. Catch the drift. These instructions cover the local-first development build. The published 0.1.1 CLI uses the older hosted workflow.
+Mark the path. Catch the drift. Run a user journey in Chromium and inspect each step in a local dashboard. No Cairn account or AI key is required for this example.
 
 Using 0.1.1? [Upgrade from hosted Cairn](upgrade.md) before changing your existing installation.
 
-## 1. Build the CLI
+## 1. Install Cairn from npm
 
-Use Node 22.13+ and pnpm 10.34.4 from the Cairn workspace. Install dependencies and a browser while online.
+Use Node.js 22.13 or newer. Run these commands in your app directory while online. Pin the local CLI to version 0.2.0 and commit your lockfile so teammates use the same release.
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm --filter @cairntools/cli exec playwright install chromium
-cd cli
-pnpm pack
-npm install -g ./cairntools-cli-*.tgz
+npm install -D @cairntools/cli@0.2.0
+npx playwright install chromium
+npx cairn --version
 ```
+
+Expect `0.2.0`. [View the npm package](https://www.npmjs.com/package/@cairntools/cli) or [browse the Apache-2.0 source on GitHub](https://github.com/Code-Shock/cairn).
 
 ## 2. Initialize your app
 
-Start your app, then run these commands in its repository. No account is required.
+Start your app and replace the example URL here and in the flow below with its local address. Leave the dashboard running.
 
 ```bash
-cairn init --dev-url http://localhost:3000
-cairn dashboard
+npx cairn init --dev-url http://localhost:3000
+npx cairn dashboard
 ```
 
 ## 3. Save a flow
@@ -44,10 +44,12 @@ spec:
 
 ## 4. Run and review
 
+Open another terminal in the app directory.
+
 ```bash
-cairn validate
-cairn run home
-cairn history
+npx cairn validate
+npx cairn run home
+npx cairn history
 ```
 
 Run history stays on this machine. Change a selector, scan the app and review drift in the dashboard before accepting an edit.
@@ -57,8 +59,8 @@ Run history stays on this machine. Change a selector, scan the app and review dr
 Provision local OpenAI-compatible services before disconnecting. Use a speech server with POST /v1/audio/transcriptions on port 8080 and a chat server with POST /v1/chat/completions on port 11434. Override CAIRN_SPEECH_PORT, CAIRN_MODEL_PORT, CAIRN_SPEECH_MODEL (whisper-1) and CAIRN_MODEL (llama3.2) to match your installation.
 
 ```bash
-cairn record login --audio walkthrough.wav
-cairn record checkout --text "On the cart screen I see a Checkout button."
+npx cairn record login --audio walkthrough.wav
+npx cairn record checkout --text "On the cart screen I see a Checkout button."
 ```
 
 Review generated selectors and environment URLs before running. Press Control-C to cancel. Failed generations leave existing flows untouched.
